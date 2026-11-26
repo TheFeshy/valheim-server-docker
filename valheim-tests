@@ -29,19 +29,6 @@ test_server_is_crossplay() {
 # (ValheimPlus.dll - see #657) and patcher-generated MMHOOK files alone.
 test_bepinex_loadable_sync() {
     local tmp config_path bepinex_path rc=0
-# Regression tests for the BepInEx plugin sync, which both the BEPINEX and the
-# VALHEIM_PLUS paths reach through write_bepinex_config().
-#
-# BepInExPack_Valheim 5.4.2350 stopped shipping the empty BepInEx/plugins
-# directory that earlier archives provided. write_bepinex_config() used to
-# require that destination to already exist, so the sync was silently skipped
-# and BepInEx loaded 0 plugins. ValheimPlus rebased onto the same pack and
-# dropped the directory as well - it only still has one because its own
-# ValheimPlus.dll keeps it populated, which is also why the sync must never
-# remove what the archive put there.
-test_bepinex_plugin_sync() {
-    local tmp config_path plugins_path rc=0
-=======
     tmp=$(mktemp -d)
     config_path="$tmp/config"
     bepinex_path="$tmp/install/BepInEx"
@@ -136,7 +123,5 @@ main() {
 }
 
 test_server_is_crossplay || exit 1
-test_bepinex_loadable_sync || exit 1
-test_bepinex_plugin_sync || exit 1
 test_bepinex_loadable_sync || exit 1
 main
