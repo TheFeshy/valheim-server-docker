@@ -150,16 +150,7 @@ main() {
 }
 
 test_server_is_crossplay || exit 1
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 test_bepinex_loadable_sync || exit 1
-=======
->>>>>>> 2d6e201 (fix: detect CROSSPLAY=true in idle checks (#808))
-=======
 test_bepinex_plugin_sync || exit 1
->>>>>>> 37ac1a7 (fix: sync BepInEx plugins when the pack no longer ships plugins/ (#810))
-=======
 test_bepinex_loadable_sync || exit 1
->>>>>>> f1760cd (Sync BepInEx patchers and prune loadables removed from /config (#811))
 main
