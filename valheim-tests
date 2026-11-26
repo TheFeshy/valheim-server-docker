@@ -75,32 +75,18 @@ test_bepinex_plugin_sync() {
         echo "StalePlugin.dll was not pruned from $bepinex_path/plugins"
         rc=1
     fi
-<<<<<<< HEAD
-    if [ ! -f "$plugins_path/ValheimPlus.dll" ]; then
-        echo "ValheimPlus: ValheimPlus.dll from the archive was removed from $plugins_path"
->>>>>>> 37ac1a7 (fix: sync BepInEx plugins when the pack no longer ships plugins/ (#810))
-=======
     if [ ! -f "$bepinex_path/plugins/ValheimPlus.dll" ]; then
         echo "ValheimPlus.dll from the archive was pruned from $bepinex_path/plugins"
         rc=1
     fi
     if [ ! -f "$bepinex_path/plugins/MMHOOK/MMHOOK_assembly_valheim.dll" ]; then
         echo "generated MMHOOK assembly was pruned from $bepinex_path/plugins"
->>>>>>> f1760cd (Sync BepInEx patchers and prune loadables removed from /config (#811))
         rc=1
     fi
 
     rm -rf "$tmp"
     if [ "$rc" -eq 0 ]; then
-<<<<<<< HEAD
-<<<<<<< HEAD
         echo "BepInEx loadable sync tests passed"
-=======
-        echo "BepInEx plugin sync tests passed"
->>>>>>> 37ac1a7 (fix: sync BepInEx plugins when the pack no longer ships plugins/ (#810))
-=======
-        echo "BepInEx loadable sync tests passed"
->>>>>>> f1760cd (Sync BepInEx patchers and prune loadables removed from /config (#811))
     fi
     return $rc
 }
